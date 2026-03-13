@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guardian Monitor Dashboard</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    
+    <!-- Leaflet CSS for Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Authentication Screen -->
+    <div id="auth-screen" class="screen active">
+        <div class="auth-card">
+            <div class="logo-container">
+                <span class="material-icons-round auth-icon">health_and_safety</span>
+            </div>
+            <h1>Guardian Web</h1>
+            <p>Sign in to monitor riders live telemetry and safety status.</p>
+            <button id="login-btn" class="google-btn">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google Logo">
+                Sign in with Google
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Screen -->
+    <div id="dashboard-screen" class="screen">
+        
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-title">
+                <span class="material-icons-round">security</span>
+                <h2>Guardian Monitor</h2>
+            </div>
+            <div class="user-profile">
+                <div class="user-info">
+                    <span id="user-name">User</span>
+                    <span id="user-email" class="text-secondary">email@example.com</span>
+                </div>
+                <img id="user-avatar" src="" alt="Profile" class="avatar default-avatar">
+                <button id="logout-btn" class="icon-btn" title="Sign Out">
+                    <span class="material-icons-round">logout</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            
+            <!-- Connection Status Card -->
+            <div class="card status-card">
+                <div class="status-indicator">
+                    <div id="live-dot" class="dot green"></div>
+                    <h3>Live Connection</h3>
+                </div>
+                <p id="last-updated" class="text-secondary">Waiting for data...</p>
+                
+                <!-- Crash Banner (Hidden by default) -->
+                <div id="crash-banner" class="crash-banner hidden">
+                    <span class="material-icons-round">warning</span>
+                    <div>
+                        <strong>CRASH DETECTED</strong>
+                        <p>High G-force impact registered.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Metrics Grid -->
+            <div class="metrics-grid">
+                
+                <!-- Helmet Status -->
+                <div id="card-helmet" class="card metric-card">
+                    <div class="metric-header">
+                        <span class="material-icons-round" id="icon-helmet">sports_motorsports</span>
+                        <span class="metric-title">Helmet Status</span>
+                    </div>
+                    <div class="metric-value" id="val-helmet">--</div>
+                </div>
+
+                <!-- Alcohol Level -->
+                <div id="card-alcohol" class="card metric-card">
+                    <div class="metric-header">
+                        <span class="material-icons-round blue-icon">local_bar</span>
+                        <span class="metric-title">Alcohol Level</span>
+                    </div>
+                    <div class="metric-value">
+                        <span id="val-alcohol">0</span>
+                        <span class="unit">ppm</span>
+                    </div>
+                </div>
+
+                <!-- Acceleration -->
+                <div id="card-accel" class="card metric-card">
+                    <div class="metric-header">
+                        <span class="material-icons-round purple-icon">speed</span>
+                        <span class="metric-title">Acceleration</span>
+                    </div>
+                    <div class="metric-value">
+                        <span id="val-accel">0</span>
+                        <span class="unit">m/s²</span>
+                    </div>
+                </div>
+
+                <!-- Tilt Angle -->
+                <div id="card-tilt" class="card metric-card">
+                    <div class="metric-header">
+                        <span class="material-icons-round teal-icon">screen_rotation</span>
+                        <span class="metric-title">Tilt Angle</span>
+                    </div>
+                    <div class="metric-value">
+                        <span id="val-tilt">0</span>
+                        <span class="unit">°</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Live Map -->
+            <div class="card map-card">
+                <div class="map-header">
+                    <span class="material-icons-round">satellite_alt</span>
+                    <h3>Live GPS Location</h3>
+                </div>
+                <div id="map" class="map-container"></div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <!-- App Logic (Module to use Firebase v9+ syntax) -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
