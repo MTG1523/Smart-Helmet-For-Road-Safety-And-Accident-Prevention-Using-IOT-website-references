@@ -53,6 +53,10 @@ let map = null;
 let marker = null;
 let unsubscribeSensor = null;
 
+// Chart Variables
+let accelChart, tiltChart, alcoholChart;
+const maxChartPoints = 20; // Keep last 20 readings on screen
+
 // --- Authentication --- //
 
 // Listen for Auth State Changes
@@ -70,8 +74,10 @@ onAuthStateChanged(auth, (user) => {
             userAvatarEl.classList.remove('default-avatar');
         }
         
-        // Initialize Map & Start Listening to Data
+        
+        // Initialize Map & Charts & Start Listening to Data
         initMap();
+        initCharts();
         startListeningToData(user.uid);
     } else {
         // User is signed out
@@ -113,6 +119,50 @@ function initMap() {
 
     // Initial marker
     marker = L.marker([0,0]).addTo(map);
+}
+
+function initCharts() {
+    // Shared chart options for a sleek look
+    const commonOptions = {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 400 },
+        plugins: { legend: { display: false } },
+        scales: {
+            x: { display: false }, // Hide X axis for sparkline feel
+            y: { 
+                beginAtZero: true,
+                grid: { color: 'rgba(0,0,0,0.05)' }
+            }
+        },
+        elements: {
+            point: { radius: 0 } // Hide dots unless hovered
+        }
+    };
+
+    // Acceleration Chart (Purple)
+    const ctxAccel = document.getElementById('accelChart').getContext('2d');
+    accelChart = new Chart(ctxAccel, {
+        type: 'line',
+        data: { labels: [], datasets: [{ data: [], borderColor: '#8b5cf6', backgroundColor: 'rgba(139, 92, 246, 0.1)', fill: true, tension: 0.4, borderWidth: 2 }] },
+        options: { ...commonOptions, scales: { ...commonOptions.scales, y: { ...commonOptions.scales.y, max: 10000 } } }
+    });
+
+    // Tilt Chart (Teal)
+    const ctxTilt = document.getElementById('tiltChart').getContext('2d');
+    tiltChart = new Chart(ctxTilt, {
+        type: 'line',
+        data: { labels: [], datasets: [{ data: [], borderColor: '#14b8a6', backgroundColor: 'rgba(20, 184, 166, 0.1)', fill: true, tension: 0.4, borderWidth: 2 }] },
+        options: { ...commonOptions, scales: { ...commonOptions.scales, y: { ...commonOptions.scales.y, max: 90 } } }
+    });
+
+    // Alcohol Chart (Blue)
+    const ctxAlc = document.getElementById('alcoholChart').getContext('2d');
+    alcoholChart = new Chart(ctxAlc, {
+        type: 'line',
+        data: { labels: [], datasets: [{ data: [], borderColor: '#3b82f6', backgroundColor: 'rgba(59, 130, 246, 0.1)', fill: true, tension: 0.4, borderWidth: 2 }] },
+        options: { ...commonOptions, scales: { ...commonOptions.scales, y: { ...commonOptions.scales.y, max: 1000 } } }
+    });
 }
 
 // Connection Status Timers
@@ -215,4 +265,27 @@ function updateDashboard(data) {
         marker.setLatLng(latLng);
         map.setView(latLng, 15); // Zoom level 15
     }
+
+    // 7. Update Charts
+    updateChartData(accelChart, accel);
+    updateChartData(tiltChart, tilt);
+    updateChartData(alcoholChart, alcohol);
+}
+
+function updateChartData(chart, newValue) {
+    if (!chart) return;
+    
+    const timeLabel = new Date().toLocaleTimeString();
+    
+    // Add new data
+    chart.data.labels.push(timeLabel);
+    chart.data.datasets[0].data.push(newValue);
+    
+    // Remove oldest data if we exceed max points to keep it rolling
+    if (chart.data.labels.length > maxChartPoints) {
+        chart.data.labels.shift();
+        chart.data.datasets[0].data.shift();
+    }
+    
+    chart.update('none'); // Update without full animation for smoother live data
 }
