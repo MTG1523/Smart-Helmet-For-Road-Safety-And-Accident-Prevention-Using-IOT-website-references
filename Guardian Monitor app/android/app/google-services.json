@@ -1,0 +1,85 @@
+{
+  "project_info": {
+    "project_number": "651121473041",
+    "firebase_url": "https://smart-helmet-35809-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "smart-helmet-35809",
+    "storage_bucket": "smart-helmet-35809.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:651121473041:android:bc9e9bd8233113a4d923b0",
+        "android_client_info": {
+          "package_name": "com.smarthelmet.guardian"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "651121473041-ivo6n3ac79bs50su87sg17vtsnho388g.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.smarthelmet.guardian",
+            "certificate_hash": "d20aee5fd92353875b0e408eea825c40285b4605"
+          }
+        },
+        {
+          "client_id": "651121473041-0gk5i4spsiqt4t3m70sv12ldc3q7gpna.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCfdEOiM-i9Fo0fQvs1bL5NbT80_I5kGDM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "651121473041-0gk5i4spsiqt4t3m70sv12ldc3q7gpna.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:651121473041:android:8798c79a205a6c77d923b0",
+        "android_client_info": {
+          "package_name": "com.smarthelmet.monitor_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "651121473041-1a2c66t7ne324j10c1okbh1fkio0v888.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.smarthelmet.monitor_app",
+            "certificate_hash": "d20aee5fd92353875b0e408eea825c40285b4605"
+          }
+        },
+        {
+          "client_id": "651121473041-0gk5i4spsiqt4t3m70sv12ldc3q7gpna.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCfdEOiM-i9Fo0fQvs1bL5NbT80_I5kGDM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "651121473041-0gk5i4spsiqt4t3m70sv12ldc3q7gpna.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
