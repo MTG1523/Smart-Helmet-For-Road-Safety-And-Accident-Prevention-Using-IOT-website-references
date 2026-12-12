@@ -5,7 +5,7 @@ import { getFirestore, collection, query, orderBy, limit, onSnapshot } from "htt
 
 // Firebase Configuration extracted from google-services.json
 const firebaseConfig = {
-  apiKey: "AIzaSyCfdEOiM-i9Fo0fQvs1bL5NbT80_I5kGDM",
+  apiKey: "Api-key-here",
   authDomain: "smart-helmet-35809.firebaseapp.com",
   databaseURL: "https://smart-helmet-35809-default-rtdb.asia-southeast1.firebasedatabase.app",
   projectId: "smart-helmet-35809",
